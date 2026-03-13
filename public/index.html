@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3DGS Upload & Viewer MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>3DGS 室內 MVP</h1>
+        <p class="hint">支援上傳 <code>.splat</code> / <code>.ply</code>，並在瀏覽器即時檢視。</p>
+
+        <form id="upload-form" action="javascript:void(0)">
+          <label class="file-input">
+            <span>選擇檔案</span>
+            <input id="file" type="file" accept=".splat,.ply" required />
+          </label>
+          <button type="submit">上傳</button>
+        </form>
+
+        <div class="controls">
+          <button id="reset-camera" type="button">重置視角</button>
+          <button id="refresh-list" type="button">更新列表</button>
+        </div>
+
+        <label class="select-line">
+          模式
+          <select id="render-mode">
+            <option value="gs">3DGS（Gaussian Splats）</option>
+            <option value="points">Points Fallback</option>
+          </select>
+        </label>
+
+        <h2>已上傳檔案</h2>
+        <ul id="file-list" class="file-list"></ul>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="viewer-wrap">
+        <div id="viewer"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
